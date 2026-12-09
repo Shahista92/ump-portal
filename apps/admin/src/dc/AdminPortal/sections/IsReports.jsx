@@ -24,7 +24,7 @@ export default function IsReports({ V }) {
                 {L(V.an?.ranges).map((r, i42) => <React.Fragment key={i42}>
                   <button className="scpb" onClick={r?.go} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", cursor: "pointer", display: "flex", justifyContent: "space-between", alignItems: "center", padding: "9px 12px", borderRadius: "8px", fontSize: "13.5px", color: "#0f172a", background: `${A(r?.bg)}`, fontWeight: `${A(r?.fw)}` }}>
                     {S(r?.label)}
-                    <span style={{ fontSize: "11px", fontWeight: "600", color: "#94a3b8" }}>{S(r?.k)}</span>
+                    <span style={{ fontSize: "11px", fontWeight: "600", color: "#64748B" }}>{S(r?.k)}</span>
                   </button>
                 </React.Fragment>)}
                 <div style={{ height: "1px", background: "#f1f5f9", margin: "6px 4px" }} />
@@ -92,7 +92,7 @@ export default function IsReports({ V }) {
               <div style={{ fontSize: "12.5px", color: "#334155", lineHeight: "1.4" }}>{S(k?.sec)}</div>
             </>}
             {k?.hasTrend && <>
-              <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", fontSize: "12px", color: "#94A3B8", paddingTop: "6px", borderTop: "1px solid #F1F5F9" }}>
+              <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", fontSize: "12px", color: "#64748B", paddingTop: "6px", borderTop: "1px solid #F1F5F9" }}>
                 <span style={{ fontWeight: "600", color: `${A(k?.tc)}` }}>{S(k?.trend)}</span>
                 {S(V.an?.vs)}
               </div>
@@ -121,7 +121,7 @@ export default function IsReports({ V }) {
           </div>
           <div style={{ padding: "14px 18px 10px", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div style={{ display: "flex", gap: "8px" }}>
-              <div style={{ width: "32px", height: "200px", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "flex-end", fontSize: "10.5px", color: "#94a3b8", margin: "-6px 0" }}>
+              <div style={{ width: "32px", height: "200px", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "flex-end", fontSize: "10.5px", color: "#64748B", margin: "-6px 0" }}>
                 {L(V.an?.eng?.yl).map((y, i45) => <React.Fragment key={i45}>
                   <span>{S(y?.v)}</span>
                 </React.Fragment>)}
@@ -145,7 +145,7 @@ export default function IsReports({ V }) {
                       <span style={{ position: "absolute", left: `${A(d?.l)}`, top: `${A(d?.t)}`, width: "9px", height: "9px", borderRadius: "50%", background: "#fff", border: `2px solid ${A(d?.c)}`, transform: "translate(-50%,-50%)" }} />
                     </React.Fragment>)}
                     <div style={{ position: "absolute", top: "4px", left: `${A(V.an?.eng?.hx)}`, transform: `${A(V.an?.eng?.tipT)}`, background: "#0F172A", color: "#fff", borderRadius: "8px", padding: "8px 10px", fontSize: "12px", pointerEvents: "none", zIndex: "2", boxShadow: "0 8px 20px rgba(15,23,42,.2)", whiteSpace: "nowrap", display: "flex", flexDirection: "column", gap: "4px" }}>
-                      <span style={{ fontSize: "11px", color: "#94A3B8", fontWeight: "600" }}>{S(V.an?.eng?.tipWk)}</span>
+                      <span style={{ fontSize: "11px", color: "#64748B", fontWeight: "600" }}>{S(V.an?.eng?.tipWk)}</span>
                       {L(V.an?.eng?.tip).map((tp, i50) => <React.Fragment key={i50}>
                         <span style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                           <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: `${A(tp?.c)}` }} />
@@ -163,7 +163,7 @@ export default function IsReports({ V }) {
                 </div>
                 <div style={{ display: "flex", paddingTop: "6px" }}>
                   {L(V.an?.eng?.xl).map((x, i52) => <React.Fragment key={i52}>
-                    <span style={{ flex: "1", minWidth: "0", textAlign: "center", fontSize: "10.5px", color: "#94a3b8", whiteSpace: "nowrap", overflow: "hidden" }}>{S(x?.l)}</span>
+                    <span style={{ flex: "1", minWidth: "0", textAlign: "center", fontSize: "10.5px", color: "#64748B", whiteSpace: "nowrap", overflow: "hidden" }}>{S(x?.l)}</span>
                   </React.Fragment>)}
                 </div>
               </div>
@@ -192,13 +192,13 @@ export default function IsReports({ V }) {
                   <span style={{ height: "8px", borderRadius: "99px", background: "#f1f5f9", overflow: "hidden" }}><span style={{ display: "block", height: "100%", width: `${A(f?.w)}`, borderRadius: "99px", background: `${A(f?.c)}` }} /></span>
                   <span style={{ textAlign: "right", fontSize: "13.5px", fontWeight: "700", color: "#0F172A", whiteSpace: "nowrap" }}>
                     {S(f?.score)}
-                    <span style={{ fontSize: "11px", fontWeight: "500", color: "#94A3B8" }}>/100</span>
+                    <span style={{ fontSize: "11px", fontWeight: "500", color: "#64748B" }}>/100</span>
                   </span>
                 </button>
                 {f?.open && <>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "10px", flexWrap: "wrap", padding: "0 8px 10px 42px", fontSize: "12px", color: "#475569" }}>
                     <span>{S(f?.detail)}</span>
-                    <button className="scp1a" onClick={f?.go} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", padding: "2px 4px", cursor: "pointer", borderRadius: "6px", fontSize: "12px", fontWeight: "600", color: "#0891B2" }}>View farm</button>
+                    <button className="scp1a" onClick={f?.go} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", padding: "2px 4px", cursor: "pointer", borderRadius: "6px", fontSize: "12px", fontWeight: "600", color: "#0E7490" }}>View farm</button>
                   </div>
                 </>}
               </div>
@@ -213,7 +213,7 @@ export default function IsReports({ V }) {
               <div style={{ fontWeight: "700", fontSize: "16px", letterSpacing: "-.01em", color: "#0F172A" }}>Device fleet health</div>
               <div style={{ fontSize: "12px", color: "#475569", marginTop: "2px" }}>{S(V.an?.fleet?.sub)}</div>
             </div>
-            <button className="scp1a" onClick={V.nav?.devices?.go} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", padding: "4px 6px", cursor: "pointer", borderRadius: "7px", fontSize: "12px", fontWeight: "600", color: "#0891B2", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap", flexShrink: "0" }}>
+            <button className="scp1a" onClick={V.nav?.devices?.go} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", padding: "4px 6px", cursor: "pointer", borderRadius: "7px", fontSize: "12px", fontWeight: "600", color: "#0E7490", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap", flexShrink: "0" }}>
               Devices
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
@@ -270,7 +270,7 @@ export default function IsReports({ V }) {
               <div style={{ fontWeight: "700", fontSize: "16px", letterSpacing: "-.01em", color: "#0F172A" }}>Support tickets</div>
               <div style={{ fontSize: "12px", color: "#475569", marginTop: "2px" }}>{S(V.an?.tix?.open)}{" unresolved of "}{S(V.an?.tix?.total)}{" tickets"}{S(V.an?.tix?.oldest)}</div>
             </div>
-            <button className="scp1a" onClick={V.nav?.support?.go} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", padding: "4px 6px", cursor: "pointer", borderRadius: "7px", fontSize: "12px", fontWeight: "600", color: "#0891B2", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap", flexShrink: "0" }}>
+            <button className="scp1a" onClick={V.nav?.support?.go} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", padding: "4px 6px", cursor: "pointer", borderRadius: "7px", fontSize: "12px", fontWeight: "600", color: "#0E7490", display: "flex", alignItems: "center", gap: "4px", whiteSpace: "nowrap", flexShrink: "0" }}>
               Support
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </button>
@@ -334,7 +334,7 @@ export default function IsReports({ V }) {
               </span>
             </React.Fragment>)}
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "24px minmax(0,1.4fr) minmax(0,1fr) 72px 56px", gap: "12px", padding: "0 18px 6px", fontSize: "10.5px", fontWeight: "600", letterSpacing: ".05em", textTransform: "uppercase", color: "#94a3b8" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "24px minmax(0,1.4fr) minmax(0,1fr) 72px 56px", gap: "12px", padding: "0 18px 6px", fontSize: "10.5px", fontWeight: "600", letterSpacing: ".05em", textTransform: "uppercase", color: "#64748B" }}>
             <span />
             <span>Alert</span>
             <span>Farm</span>

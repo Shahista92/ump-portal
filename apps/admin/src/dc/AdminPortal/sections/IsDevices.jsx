@@ -1,5 +1,6 @@
 import React from 'react';
 import { S, L, A, C } from '../../runtime.js';
+import SoilDepthTable from '../../shared/SoilDepthTable.jsx';
 
 
 export default function IsDevices({ V }) {
@@ -21,7 +22,7 @@ export default function IsDevices({ V }) {
           </svg>
           <input value={V.dv?.q ?? ""} onChange={V.dv?.setQ} placeholder="Search devices…" style={{ border: "0", outline: "0", flex: "1", minWidth: "0", font: "inherit", fontSize: "13px", background: "transparent" }} />
         </div>
-        <select value={V.devFarm ?? ""} onChange={V.setDevFarm} style={{ height: "36px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", padding: "0 10px", background: "#fff", font: "inherit", fontSize: "13px", color: "#0f172a" }}>
+        <select aria-label="Filter by farm" value={V.devFarm ?? ""} onChange={V.setDevFarm} style={{ height: "36px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", padding: "0 10px", background: "#fff", font: "inherit", fontSize: "13px", color: "#0f172a" }}>
           <option value="">All farms</option>
           {L(V.farms).map((f, i28) => <React.Fragment key={i28}>
             <option value={f?.name ?? ""}>{S(f?.name)}</option>
@@ -158,18 +159,8 @@ export default function IsDevices({ V }) {
                 </span>
               </div>
               <div style={{ padding: "4px 16px 10px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                {c?.isSoil && <>
-                  <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "11.5px", fontWeight: "600", color: "#64748B" }}>
-                    Depth
-                    <select value={c?.depth ?? ""} onChange={c?.setDepth} style={{ height: "28px", border: "1px solid #CBD5E1", borderRadius: "7px", background: "#fff", font: "inherit", fontSize: "12px", fontWeight: "600", color: "#0F172A", padding: "0 6px", outline: "0", cursor: "pointer" }}>
-                      <option>10 cm</option>
-                      <option>30 cm</option>
-                      <option>60 cm</option>
-                      <option>90 cm</option>
-                    </select>
-                  </label>
-                </>}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "6px" }}>
+                {c?.isSoil && <SoilDepthTable cols={c.soilCols} rows={c.soilRows} label={"Recent readings by depth for " + c.name} />}
+                {!c?.isSoil && <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "6px" }}>
                   {L(c?.tiles).map((t, i32) => <React.Fragment key={i32}>
                     <div style={{ padding: "8px 10px", borderRadius: "9px", background: "#F8FAFC", border: "1px solid #EEF2F6", display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
                       <span style={{ fontSize: "11px", color: "#64748B", whiteSpace: "nowrap" }}>{S(t?.l)}</span>
@@ -179,9 +170,9 @@ export default function IsDevices({ V }) {
                       </span>
                     </div>
                   </React.Fragment>)}
-                </div>
+                </div>}
               </div>
-              <div style={{ padding: "0 16px 14px", fontSize: "12px", color: "#94a3b8", fontFamily: "ui-monospace,Menlo,monospace" }}>{S(c?.serial)}{" · "}{S(c?.last)}</div>
+              <div style={{ padding: "0 16px 14px", fontSize: "12px", color: "#64748B", fontFamily: "ui-monospace,Menlo,monospace" }}>{S(c?.serial)}{" · "}{S(c?.last)}</div>
               <div style={{ marginTop: "auto", padding: "12px 14px 14px", borderTop: "1px solid #f1f5f9" }}>
                 <a className="scp16" href={c?.href} target="_blank" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "36px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "13px", fontWeight: "600", textDecoration: "none", transition: "background .15s" }}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M3 17l6-6 4 4 8-8" /></svg>
@@ -195,7 +186,7 @@ export default function IsDevices({ V }) {
       </>}
       {V.dv?.table && <>
         <div style={{ background: "#fff", border: "1px solid #DCE3EB", borderRadius: "12px", boxShadow: "0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04)", overflow: "auto" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(220px,1.6fr) 120px 120px minmax(320px,2.4fr) minmax(140px,1fr) 100px 210px", gap: "14px", minWidth: "1320px", padding: "10px 16px", fontSize: "11px", fontWeight: "600", letterSpacing: ".05em", textTransform: "uppercase", color: "#94a3b8", background: "#fafbfc", borderBottom: "1px solid #EEF2F6" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "minmax(220px,1.6fr) 120px 120px minmax(320px,2.4fr) minmax(140px,1fr) 100px 210px", gap: "14px", minWidth: "1320px", padding: "10px 16px", fontSize: "11px", fontWeight: "600", letterSpacing: ".05em", textTransform: "uppercase", color: "#64748B", background: "#fafbfc", borderBottom: "1px solid #EEF2F6" }}>
             <span>Device</span>
             <span>Type</span>
             <span>Provider</span>
@@ -225,11 +216,13 @@ export default function IsDevices({ V }) {
               </span>
               <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", minWidth: "0" }}>
                 {d?.isSoil && <>
-                  <select value={d?.depth ?? ""} onChange={d?.setDepth} title="Depth" style={{ height: "28px", border: "1px solid #CBD5E1", borderRadius: "7px", background: "#fff", font: "inherit", fontSize: "12px", fontWeight: "600", color: "#0F172A", padding: "0 6px", outline: "0", cursor: "pointer" }}>
-                    <option>10 cm</option>
-                    <option>30 cm</option>
-                    <option>60 cm</option>
-                    <option>90 cm</option>
+                  <select aria-label="Reading depth" value={d?.depth ?? ""} onChange={d?.setDepth} title="Depth" style={{ height: "28px", border: "1px solid #CBD5E1", borderRadius: "7px", background: "#fff", font: "inherit", fontSize: "12px", fontWeight: "600", color: "#0F172A", padding: "0 6px", outline: "0", cursor: "pointer" }}>
+                    <option value="10 cm">10 cm</option>
+                    <option value="20 cm">20 cm</option>
+                    <option value="30 cm">30 cm</option>
+                    <option value="40 cm">40 cm</option>
+                    <option value="50 cm">50 cm</option>
+                    <option value="60 cm">60 cm</option>
                   </select>
                 </>}
                 {L(d?.tiles).map((t, i34) => <React.Fragment key={i34}>
@@ -242,7 +235,7 @@ export default function IsDevices({ V }) {
               </div>
               <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
                 <span style={{ color: "#334155", fontSize: "12.5px" }}>{S(d?.last)}</span>
-                <span style={{ fontSize: "11.5px", color: "#94a3b8", fontFamily: "ui-monospace,Menlo,monospace", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{S(d?.serial)}</span>
+                <span style={{ fontSize: "11.5px", color: "#64748B", fontFamily: "ui-monospace,Menlo,monospace", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{S(d?.serial)}</span>
               </span>
               <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", fontWeight: "500", color: `${A(d?.st?.fg)}` }}>
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: `${A(d?.st?.dot)}` }} />
@@ -253,7 +246,7 @@ export default function IsDevices({ V }) {
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4" /></svg>
                   Edit
                 </button>
-                <a className="scp17" href={d?.href} target="_blank" style={{ display: "flex", alignItems: "center", gap: "6px", height: "32px", padding: "0 12px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "12.5px", fontWeight: "600", textDecoration: "none", whiteSpace: "nowrap" }}>
+                <a className="scp17 btn-brand" href={d?.href} target="_blank" style={{ display: "flex", alignItems: "center", gap: "6px", height: "32px", padding: "0 12px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "12.5px", fontWeight: "600", textDecoration: "none", whiteSpace: "nowrap" }}>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M3 17l6-6 4 4 8-8" /></svg>
                   Launch
                 </a>

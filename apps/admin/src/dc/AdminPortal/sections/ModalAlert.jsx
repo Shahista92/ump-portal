@@ -5,8 +5,8 @@ import { S, L, A, C } from '../../runtime.js';
 export default function ModalAlert({ V }) {
   return (
     <>
-    <div onClick={V.closeModal} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.42)", zIndex: "60", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
-      <div onClick={V.stop} style={{ width: "min(945px,100%)", maxHeight: "calc(100vh - 24px)", background: "#fff", borderRadius: "12px", boxShadow: "0 30px 80px rgba(15,23,42,.3)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <div className="mf-ov" onClick={V.closeModal} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.42)", zIndex: "60", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px" }}>
+      <div className="mf" role="dialog" aria-modal="true" onClick={V.stop} style={{ width: "min(945px,100%)", maxHeight: "calc(100vh - 24px)", background: "#fff", borderRadius: "12px", boxShadow: "0 30px 80px rgba(15,23,42,.3)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <div style={{ padding: "10px 16px", borderBottom: "1px solid #EEF2F6", display: "flex", justifyContent: "space-between", alignItems: "center", flexShrink: "0" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <span style={{ width: "30px", height: "30px", borderRadius: "8px", background: "#E8F3EC", color: "#2F7A4F", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" /></svg></span>
@@ -30,7 +30,7 @@ export default function ModalAlert({ V }) {
                 <div style={{ display: "grid", gridTemplateColumns: "136px minmax(0,1fr)", gap: "12px", alignItems: "start", padding: "4px 0", borderBottom: "1px solid #EEF2F6" }}>
                   <div style={{ paddingTop: "6px", display: "flex", flexDirection: "column", gap: "1px" }}><span style={{ fontSize: "12.5px", fontWeight: "600", color: "#1E293B" }}>Farm</span><span style={{ fontSize: "11px", color: "#64748B" }}>Farm to watch</span></div>
                   <div style={{ minWidth: "0" }}>
-                    <select className="scp1e" value={V.na?.farmSel?.value ?? ""} onChange={V.na?.farmSel?.set} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "12.5px", color: "#0F172A", background: "#fff", width: "100%", maxWidth: "420px", cursor: "pointer" }}>
+                    <select aria-label="Farm" className="scp1e" value={V.na?.farmSel?.value ?? ""} onChange={V.na?.farmSel?.set} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "12.5px", color: "#0F172A", background: "#fff", width: "100%", maxWidth: "420px", cursor: "pointer" }}>
                       {L(V.na?.farmSel?.opts).map((o, idf) => <React.Fragment key={idf}><option value={o?.v ?? ""}>{S(o?.l)}</option></React.Fragment>)}
                     </select>
                   </div>
@@ -40,7 +40,7 @@ export default function ModalAlert({ V }) {
                 <div style={{ display: "grid", gridTemplateColumns: "136px minmax(0,1fr)", gap: "12px", alignItems: "start", padding: "4px 0", borderBottom: "1px solid #EEF2F6" }}>
                   <div style={{ paddingTop: "6px", display: "flex", flexDirection: "column", gap: "1px" }}><span style={{ fontSize: "12.5px", fontWeight: "600", color: "#1E293B" }}>Start from</span><span style={{ fontSize: "11px", color: "#64748B" }}>Drafted alerts</span></div>
                   <div style={{ minWidth: "0" }}>
-                    <select className="scp1e" value={V.na?.dft?.value ?? ""} onChange={V.na?.dft?.set} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "12.5px", color: "#0F172A", background: "#fff", width: "100%", maxWidth: "420px", cursor: "pointer" }}>
+                    <select aria-label="Start from" className="scp1e" value={V.na?.dft?.value ?? ""} onChange={V.na?.dft?.set} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "12.5px", color: "#0F172A", background: "#fff", width: "100%", maxWidth: "420px", cursor: "pointer" }}>
                       {L(V.na?.dft?.opts).map((o, idf) => <React.Fragment key={idf}><option value={o?.v ?? ""}>{S(o?.l)}</option></React.Fragment>)}
                     </select>
                   </div>
@@ -53,7 +53,7 @@ export default function ModalAlert({ V }) {
               <div style={{ display: "grid", gridTemplateColumns: "136px minmax(0,1fr)", gap: "12px", alignItems: "start", padding: "4px 0" }}>
                 <div style={{ paddingTop: "6px", display: "flex", flexDirection: "column", gap: "1px" }}><span style={{ fontSize: "12.5px", fontWeight: "600", color: "#1E293B" }}>Device</span></div>
                 <div style={{ minWidth: "0", display: "flex", flexDirection: "column", gap: "7px", alignItems: "flex-start" }}>
-                  <select className="scp1e" value={V.na?.device ?? ""} onChange={V.na?.setDevice} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px" }}>
+                  <select aria-label="Device" className="scp1e" value={V.na?.device ?? ""} onChange={V.na?.setDevice} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px" }}>
                     <option value="" disabled>Select Device</option>
                     {L(V.na?.devOpts).map((o, i103) => <React.Fragment key={i103}>
                       <option value={o?.v ?? ""}>{S(o?.label)}</option>
@@ -79,7 +79,7 @@ export default function ModalAlert({ V }) {
               </div>
               <div style={{ padding: "8px 12px 10px", display: "flex", flexDirection: "column", gap: "5px" }}>
                 <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                  <select className="scp1e" value={V.na?.addK ?? ""} onChange={V.na?.setAdd} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px", flex: "1", minWidth: "0", borderColor: "#2F7A4F" }}>
+                  <select aria-label="Add a condition" className="scp1e" value={V.na?.addK ?? ""} onChange={V.na?.setAdd} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px", flex: "1", minWidth: "0", borderColor: "#2F7A4F" }}>
                     <option value="">Add a condition…</option>
                     {L(V.na?.condOpts).map((o, i104) => <React.Fragment key={i104}>
                       <option value={o?.v ?? ""}>{S(o?.label)}</option>
@@ -107,7 +107,7 @@ export default function ModalAlert({ V }) {
                           <span style={{ fontSize: "12.5px", fontWeight: "600", color: "#0F172A", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{S(c?.label)}</span>
                           <span style={{ fontSize: "11px", color: "#64748B" }}>{S(c?.now)}</span>
                         </div>
-                        <select className="scp1e" value={c?.op ?? ""} onChange={c?.setOp} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px" }}>
+                        <select aria-label="Operator" className="scp1e" value={c?.op ?? ""} onChange={c?.setOp} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px" }}>
                           <option value="" disabled>Operator</option>
                           {L(c?.ops).map((o, i106) => <React.Fragment key={i106}>
                             <option value={o ?? ""}>{S(o)}</option>
@@ -183,7 +183,7 @@ export default function ModalAlert({ V }) {
             <div style={{ padding: "4px 12px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "136px minmax(0,1fr) auto minmax(0,1fr)", gap: "12px", alignItems: "center", padding: "4px 0", borderBottom: "1px solid #EEF2F6" }}>
                 <span style={{ fontSize: "12.5px", fontWeight: "600", color: "#1E293B" }}>Alert Frequency</span>
-                <select className="scp1e" value={V.na?.freq ?? ""} onChange={V.na?.setFreq} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px" }}>
+                <select aria-label="Notification frequency" className="scp1e" value={V.na?.freq ?? ""} onChange={V.na?.setFreq} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px" }}>
                   <option>Once per event</option>
                   <option>Every hour</option>
                   <option>Every 6 hours</option>
@@ -191,7 +191,7 @@ export default function ModalAlert({ V }) {
                   <option>Once a day</option>
                 </select>
                 <span style={{ fontSize: "12.5px", fontWeight: "600", color: "#1E293B" }}>Priority</span>
-                <select className="scp1e" value={V.na?.priority ?? ""} onChange={V.na?.setPriority} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px", color: `${A(V.na?.prFg)}`, fontWeight: "600" }}>
+                <select aria-label="Priority" className="scp1e" value={V.na?.priority ?? ""} onChange={V.na?.setPriority} style={{ height: "30px", padding: "0 12px", border: "1px solid #D5DDE5", borderRadius: "6px", font: "inherit", fontSize: "13px", outline: "0", background: "#fff", width: "100%", boxSizing: "border-box", color: "#0F172A", cursor: "pointer", padding: "0 10px", color: `${A(V.na?.prFg)}`, fontWeight: "600" }}>
                   <option>Low</option>
                   <option>Medium</option>
                   <option>High</option>

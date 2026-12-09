@@ -17,6 +17,9 @@ img,video,canvas{max-width:100%}
   [data-r="pad"]{padding-left:20px!important;padding-right:20px!important}
   [data-r="main"] :has(> table){overflow-x:auto;-webkit-overflow-scrolling:touch}
   [data-r="main"] table{min-width:640px}
+  /* Dashboards with a pinned side column stack into one column */
+  #root [style*="display: grid"]:has(> [style*="grid-area: 1 / 1 / span"],> [style*="grid-area: 1 / 2 / span"],> [style*="grid-area: 1 / 3 / span"],> [style*="grid-row: 1 / span"]){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important}
+  #root [style*="display: grid"]:has(> [style*="grid-area: 1 / 1 / span"],> [style*="grid-area: 1 / 2 / span"],> [style*="grid-area: 1 / 3 / span"],> [style*="grid-row: 1 / span"]) > *{grid-area:auto!important;position:static!important}
 }
 
 /* ---------- Phones ---------- */
@@ -38,12 +41,20 @@ img,video,canvas{max-width:100%}
   [data-r="main"] div{max-width:100%}
   #root [style*="grid-template-columns: repeat(3"],#root [style*="grid-template-columns: repeat(4"],#root [style*="grid-template-columns: repeat(5"],#root [style*="grid-template-columns: repeat(6"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   #root [style*="grid-template-columns: repeat(2"],
-  #root [style*="fr) minmax"],#root [style*="fr 1fr"],#root [style*="fr 2fr"],#root [style*="fr minmax"],
+  #root [style*="fr) minmax"]:not([style*="min-width: 9"]):not([style*="min-width: 1"]),#root [style*="px) minmax"]:not([style*="min-width: 9"]):not([style*="min-width: 1"]),#root [style*="fr 1fr"],#root [style*="fr 2fr"],#root [style*="fr minmax"],
   #root [style*="grid-template-columns: 200px"],#root [style*="grid-template-columns: 220px"],#root [style*="grid-template-columns: 240px"],#root [style*="grid-template-columns: 260px"],#root [style*="grid-template-columns: 280px"],#root [style*="grid-template-columns: 300px"],#root [style*="grid-template-columns: 320px"],#root [style*="grid-template-columns: 340px"],#root [style*="grid-template-columns: 360px"],#root [style*="grid-template-columns: 380px"],#root [style*="grid-template-columns: 400px"]{grid-template-columns:minmax(0,1fr)!important}
   #root [style*="grid-column: span"]{grid-column:1/-1!important}
   [data-r="main"] [style*="min-width: 3"],[data-r="main"] [style*="min-width: 4"],[data-r="main"] [style*="min-width: 5"],[data-r="main"] [style*="min-width: 6"],[data-r="main"] [style*="min-width: 7"],[data-r="main"] [style*="min-width: 8"]{min-width:0!important}
   [data-r="main"] [style*="justify-content: space-between"]{flex-wrap:wrap}
   input,select,textarea{font-size:16px!important} /* stops iOS zoom on focus */
+  /* Wide data tables keep their columns and scroll sideways inside their card */
+  [data-r="main"] [style*="display: grid"][style*="min-width: 9"],[data-r="main"] [style*="display: grid"][style*="min-width: 1"]{max-width:none!important}
+  /* Page-header filters and actions wrap under the title */
+  [data-r="main"] [style*="justify-content: space-between"]:has(> div > h1) > div:last-child{flex:1 1 100%!important;flex-wrap:wrap!important;min-width:0!important}
+  [data-r="main"] [style*="justify-content: space-between"]:has(> div > h1) > div:last-child > *{flex:1 1 140px!important;width:auto!important;min-width:0!important}
+  /* Footer wraps instead of clipping links */
+  #root footer{height:auto!important;max-height:none!important;flex-wrap:wrap!important;white-space:normal!important;padding-top:6px!important;padding-bottom:6px!important;row-gap:2px!important}
+  #root footer > div{flex-wrap:wrap!important;gap:4px 14px!important}
 
   /* Modals become near full-screen sheets */
   #root [style*="position: fixed"][style*="inset: 0px"][style*="align-items: center"]{padding:8px!important}

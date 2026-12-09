@@ -1,5 +1,6 @@
 import React from 'react';
 import { S, L, A, C } from '../../runtime.js';
+import SoilDepthTable from '../../shared/SoilDepthTable.jsx';
 import DeviceDashboard from '../../DeviceDashboard/DeviceDashboard.jsx';
 import HLIDashboard from '../../HLIDashboard/HLIDashboard.jsx';
 
@@ -121,7 +122,7 @@ export default function GDv({ V }) {
       </div>
     </>}
     {V.g?.dv?.grid && <>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))", gap: "14px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill,minmax(340px,1fr))", gap: "14px" }}>
         {L(V.g?.dv?.cards).map((c, i139) => <React.Fragment key={i139}>
           <div className="scp1g" style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: "14px", overflow: "hidden", boxShadow: "0 1px 2px rgba(15,23,42,.04)", display: "flex", flexDirection: "column", transition: "box-shadow .2s,transform .2s" }}>
             <div style={{ display: "flex", gap: "10px", alignItems: "center", padding: "16px 14px 8px 16px" }}>
@@ -160,20 +161,10 @@ export default function GDv({ V }) {
             </div>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", padding: "0 16px" }}>
               <span style={{ fontSize: "12px", fontWeight: "500", padding: "3px 12px", borderRadius: "999px", border: "1px solid #CBD5E1", background: "#fff", color: "#334155", whiteSpace: "nowrap" }}>{S(c?.type)}</span>
-              {c?.isSoil && <>
-                <label style={{ display: "flex", alignItems: "center", gap: "6px", height: "30px", padding: "0 6px 0 10px", border: "1px solid #CBD5E1", borderRadius: "8px", fontSize: "12px", color: "#475569" }}>
-                  Depth
-                  <select value={c?.depth ?? ""} onChange={c?.setDepth} style={{ border: "0", outline: "0", background: "transparent", font: "inherit", fontSize: "12px", fontWeight: "700", color: "#0F172A", cursor: "pointer" }}>
-                    <option value="10 cm">10 cm</option>
-                    <option value="30 cm">30 cm</option>
-                    <option value="60 cm">60 cm</option>
-                    <option value="90 cm">90 cm</option>
-                  </select>
-                </label>
-              </>}
             </div>
             <div style={{ padding: "8px 16px 10px", fontSize: "12px", color: "#64748B", fontFamily: "ui-monospace,Menlo,monospace" }}>{S(c?.serial)}</div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "8px", padding: "0 16px" }}>
+            {c?.isSoil && <div style={{ padding: "0 16px" }}><SoilDepthTable cols={c.soilCols} rows={c.soilRows} label={"Recent readings by depth for " + c.name} /></div>}
+            {!c?.isSoil && <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", gap: "8px", padding: "0 16px" }}>
               {L(c?.tiles).map((t, i140) => <React.Fragment key={i140}>
                 <div style={{ background: "#F3F5F4", borderRadius: "10px", padding: "9px 10px", display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
                   <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "11px", fontWeight: "600", color: "#334155", whiteSpace: "nowrap", minWidth: "0", overflow: "hidden" }}>
@@ -189,7 +180,7 @@ export default function GDv({ V }) {
                   </>}
                 </div>
               </React.Fragment>)}
-            </div>
+            </div>}
             <div style={{ padding: "12px 16px 14px", fontSize: "12.5px", color: "#475569" }}>{S(c?.lastS)}</div>
             <button className="scpx" onClick={c?.go} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", cursor: "pointer", margin: "auto 0 0", width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "42px", background: "#0F7F8E", color: "#fff", fontSize: "13.5px", fontWeight: "700", transition: "background .15s" }}>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M3 17l6-6 4 4 8-8" /></svg>
@@ -224,10 +215,12 @@ export default function GDv({ V }) {
             <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap", minWidth: "0" }}>
               {d?.isSoil && <>
                 <select value={d?.depth ?? ""} onChange={d?.setDepth} title="Depth" style={{ height: "28px", border: "1px solid #CBD5E1", borderRadius: "7px", background: "#fff", font: "inherit", fontSize: "12px", fontWeight: "600", color: "#0F172A", padding: "0 6px", outline: "0", cursor: "pointer" }}>
-                  <option>10 cm</option>
-                  <option>30 cm</option>
-                  <option>60 cm</option>
-                  <option>90 cm</option>
+                  <option value="10 cm">10 cm</option>
+                  <option value="20 cm">20 cm</option>
+                  <option value="30 cm">30 cm</option>
+                  <option value="40 cm">40 cm</option>
+                  <option value="50 cm">50 cm</option>
+                  <option value="60 cm">60 cm</option>
                 </select>
               </>}
               {L(d?.tiles).map((t, i142) => <React.Fragment key={i142}>

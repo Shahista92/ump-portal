@@ -467,7 +467,7 @@ export default function NotHome({ V }) {
       <div style={{ padding: "4px 0 8px" }}><HLIDashboard embed={true} section={V.g?.embedHli} farm={V.g?.hliFarm} pen={V.g?.hliPen} infoTick={V.g?.hliTick} provider="Jane's Weather (Australia)" /></div>
     </>}
     {V.g?.embedSoil && <>
-      <div className="ns" style={{ borderRadius: "12px", overflow: "hidden", background: "#F8FAFC", margin: "0 -16px" }}><DeviceDashboard embed="soil" tab={V.g?.embedTab} device={V.g?.embedDev} /></div>
+      <div className="ns" style={{ borderRadius: "12px", overflow: "hidden", background: "#F8FAFC", margin: "0 -14px" }}><DeviceDashboard embed="soil" tab={V.g?.embedTab} device={V.g?.embedDev} /></div>
     </>}
     {V.g?.soon && <>
       <div style={{ background: "#fff", border: "1px solid #E2E8F0", borderRadius: "16px", boxShadow: "0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.03)", padding: "48px 24px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "14px" }}>
@@ -994,7 +994,7 @@ export default function NotHome({ V }) {
             {L(V.g?.fdv?.rows).map((r, i160) => <React.Fragment key={i160}>
               <div style={{ display: "grid", gridTemplateColumns: "150px minmax(0,1fr)", gap: "12px", padding: "15px 22px", borderBottom: "1px solid #F1F5F9", fontSize: "13.5px" }}>
                 <span style={{ color: "#64748B" }}>{S(r?.l)}</span>
-                <span style={{ color: `${A(r?.c)}`, fontWeight: `${A(r?.fw)}` }}>{S(r?.v)}</span>
+                <span style={{ color: `${A(r?.c)}`, fontWeight: `${A(r?.fw)}`, overflowWrap: "anywhere" }}>{S(r?.v)}</span>
               </div>
             </React.Fragment>)}
             <div style={{ padding: "16px 22px" }}>

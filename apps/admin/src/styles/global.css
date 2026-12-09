@@ -15,3 +15,187 @@ input,select,textarea,button{font-family:inherit}
 .maplibregl-popup-content{font-family:'Geist',sans-serif;border-radius:10px!important;padding:12px 14px!important;box-shadow:0 8px 24px rgba(15,23,42,.25)!important}
 .ump-pop{z-index:20!important}.ump-pop .maplibregl-popup-content{padding:14px!important;border-radius:12px!important;background:rgba(255,255,255,.94)!important;backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.6);box-shadow:0 16px 40px rgba(15,23,42,.3)!important}.ump-pop .maplibregl-popup-tip{opacity:.94}.ump-tip{z-index:20!important}.ump-tip .maplibregl-popup-content{padding:6px 10px!important;border-radius:7px!important;box-shadow:0 4px 12px rgba(15,23,42,.25)!important}.ump-tip .maplibregl-popup-tip{display:none}
 .maplibregl-ctrl-group{background:rgba(15,23,42,.62)!important;backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.22);border-radius:12px!important;box-shadow:0 8px 24px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.18)!important;overflow:hidden}.maplibregl-ctrl-group button{width:28px!important;height:28px!important;background:transparent!important}.maplibregl-ctrl-group{border-radius:8px!important}.maplibregl-ctrl-bottom-right .maplibregl-ctrl{margin:0 10px 10px 0!important}.maplibregl-ctrl-group button+button{border-top:1px solid rgba(255,255,255,.16)!important}.maplibregl-ctrl-group button:hover{background:rgba(255,255,255,.12)!important}.maplibregl-ctrl-group button span{filter:invert(1)}
+
+/* ---- Polish & accessibility (app-wide) ---- */
+:focus{outline:none}
+:focus-visible{outline:2px solid #0EA5A4;outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;border-color:#0B7F7E!important;box-shadow:0 0 0 3px rgba(11,127,126,.18)!important}
+button,a,[role=button],select{-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+::selection{background:rgba(14,165,164,.22)}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:9999;padding:10px 16px;border-radius:8px;background:#0A2342;color:#fff!important;font-weight:600;font-size:14px;text-decoration:none!important;box-shadow:0 8px 24px rgba(15,23,42,.25);transition:top .15s}
+.skip-link:focus{top:12px}
+main[data-r=main]{scroll-behavior:smooth}
+main[data-r=main]::-webkit-scrollbar{width:10px}main[data-r=main]::-webkit-scrollbar-thumb{background:#CBD5E1;border-radius:99px;border:3px solid #F4F7F9}main[data-r=main]::-webkit-scrollbar-thumb:hover{background:#94A3B8}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Gentle page transition: each page fades up when it opens. */
+@keyframes umpPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+main[data-r=main]>[data-r=pad]>*{animation:umpPageIn .24s cubic-bezier(.2,.7,.2,1) both}
+/* Smooth, consistent hover feedback on all buttons. */
+button{transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .1s ease}
+button:not(:disabled):active{transform:translateY(.5px)}
+
+/* Change view link (profile menu) */
+.view-link:hover, .view-link:focus-visible { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ── Form dialogs (Create support ticket · Create farm · Invite user) ──
+   Theme sequence, used the same way in every form:
+     1. Primary   navy  #0A2342  icon tiles, main action, section numbers, focus ring
+     2. Secondary teal  #0B7F7E  links, selected options, secondary actions
+     3. Tertiary  mist  #F1F5FB  notes and quiet surfaces (navy tint)
+   Visual layer only. Inline red validation borders are kept except while focused. */
+.mf {
+  --mf-navy: #0A2342; --mf-navy-ring: rgba(10, 35, 66, .12);
+  --mf-teal: #0B7F7E; --mf-teal-tint: #F0FDFA;
+  --mf-mist: #F1F5FB; --mf-mist-line: #DCE5F1;
+  --mf-line: #E8EDF3; --mf-ink: #0F172A; --mf-muted: #64748B;
+  border-radius: 16px !important; box-shadow: 0 24px 60px -12px rgba(15, 23, 42, .35) !important; animation: mfIn .2s ease-out;
+}
+@keyframes mfIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mf-ov { background: rgba(15, 23, 42, .45) !important; backdrop-filter: blur(2px) !important; }
+
+/* header: white, solid navy icon tile */
+.mf > div:first-child { padding: 18px 24px !important; background: #fff !important; border-bottom: 1px solid var(--mf-line) !important; align-items: center !important; }
+.mf > div:first-child > span:first-child, .mf .mf-ic {
+  width: 40px !important; height: 40px !important; border-radius: 11px !important;
+  background: var(--mf-navy) !important; color: #fff !important; box-shadow: 0 4px 10px -4px rgba(10, 35, 66, .5);
+}
+.mf > div:first-child button[aria-label="Close"] { border-radius: 10px !important; }
+.mf > div:first-child button[aria-label="Close"]:hover { background: var(--mf-mist) !important; color: var(--mf-ink) !important; }
+
+/* body */
+.mf > div:nth-child(2) { padding: 22px 24px !important; gap: 18px 14px !important; }
+.mf label { font-size: 12.5px !important; font-weight: 500 !important; color: #475569 !important; gap: 7px !important; }
+
+/* fields: white, roomy, navy focus ring */
+.mf input:not([type="file"]):not([type="checkbox"]):not([type="radio"]), .mf select {
+  height: 36px !important; border-radius: 8px !important; font-size: 13.5px !important; color: var(--mf-ink) !important;
+  background-color: #fff !important; transition: border-color .15s, box-shadow .15s !important;
+}
+.mf textarea, .mf [contenteditable="true"] { font-size: 14px !important; }
+.mf input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):hover, .mf select:hover { border-color: #CBD5E1; }
+.mf input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):focus, .mf select:focus, .mf textarea:focus {
+  border-color: var(--mf-navy) !important; box-shadow: 0 0 0 3px var(--mf-navy-ring) !important; outline: none !important;
+}
+.mf input::placeholder, .mf textarea::placeholder { color: #94A3B8; }
+.mf select {
+  appearance: none !important; -webkit-appearance: none !important; padding-right: 38px !important; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 12px center !important;
+}
+.mf div:has(> [contenteditable="true"]) { border-radius: 12px !important; }
+
+/* notes: tertiary mist with navy text, teal icon */
+.mf-note { background: var(--mf-mist) !important; border: 1px solid var(--mf-mist-line); color: var(--mf-navy) !important; border-radius: 10px !important; padding: 10px 14px !important; }
+.mf-note svg { color: var(--mf-teal); }
+
+/* role cards (invite): selected state stays teal (secondary) */
+.mf button.scp1j { border-radius: 12px !important; padding: 12px !important; transition: border-color .15s, background .15s, box-shadow .15s !important; }
+.mf button.scp1j:hover { box-shadow: 0 4px 14px -8px rgba(15, 23, 42, .3); }
+
+/* numbered section headings: teal number, teal label */
+.mf-sec {
+  display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--mf-line);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mf-teal);
+}
+.mf-sec[data-first] { margin-top: 0; padding-top: 0; border-top: 0; }
+.mf-sec-n {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--mf-teal); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+
+/* wide layout (Create farm): 4-column grid, fewer rows; one column on small screens */
+.mf-wide .mf-grid { gap: 14px 16px !important; }
+.mf-wide .c1 { grid-column: span 1; } .mf-wide .c2 { grid-column: span 2; } .mf-wide .c3 { grid-column: span 3; }
+@media (max-width: 760px) {
+  .mf-wide .mf-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .mf-wide .c1, .mf-wide .c2, .mf-wide .c3 { grid-column: 1 / -1; }
+}
+
+/* footer: hint on the left, actions on the right */
+.mf > div:last-child:nth-child(n+3) {
+  padding: 14px 24px !important; background: #fff !important; border-top: 1px solid var(--mf-line) !important;
+  align-items: center !important; flex-wrap: wrap; row-gap: 10px !important;
+}
+.mf-hint { margin-right: auto; font-size: 12.5px; color: var(--mf-muted); line-height: 1.4; min-width: 0; flex: 1 1 180px; }
+.mf > div:last-child:nth-child(n+3) button { height: 40px !important; border-radius: 10px !important; padding: 0 18px !important; font-weight: 600 !important; }
+.mf > div:last-child:nth-child(n+3) button:not(:last-child) { border: 1px solid var(--mf-navy) !important; color: var(--mf-navy) !important; background: #fff !important; }
+.mf > div:last-child:nth-child(n+3) button:not(:last-child):hover { background: var(--mf-mist) !important; }
+@media (prefers-reduced-motion: reduce) { .mf { animation: none; } }
+
+/* Home: page fits the screen so only the widget column scrolls; the map stays fixed (desktop/tablet) */
+@media (min-width: 900px) and (min-height: 560px) {
+  .pad-home { flex: 1 1 0 !important; min-height: 0 !important; }
+}
+
+/* ── Confirm dialogs (Update role? · Send invite? · Delete alert policy?) ──
+   Same theme as forms: navy primary, teal secondary, mist surfaces. Red stays for destructive actions only. */
+.mfc {
+  --mf-navy: #0A2342; --mf-teal: #0B7F7E; --mf-mist: #F1F5FB; --mf-mist-line: #DCE5F1;
+  border-radius: 18px !important; box-shadow: 0 24px 60px -12px rgba(15, 23, 42, .35) !important; animation: mfIn .2s ease-out;
+  max-width: 460px !important;
+}
+.mfc > div:first-child { padding: 26px 26px 4px !important; gap: 16px !important; }
+.mfc > div:first-child > span:first-child { width: 44px !important; height: 44px !important; border-radius: 12px !important; }
+/* non-destructive confirms use the theme tile; red (delete) keeps its warning colour */
+.mfc > div:first-child > span:first-child:not([style*="254, 242, 242"]) { background: var(--mf-mist) !important; color: var(--mf-navy) !important; box-shadow: inset 0 0 0 1px var(--mf-mist-line); }
+.mfc > div:first-child > div > div:first-child { font-size: 18px !important; font-weight: 700 !important; letter-spacing: -.01em; color: #0F172A !important; }
+.mfc > div:first-child > div > div:nth-child(2) { font-size: 14px !important; line-height: 1.55 !important; color: #475569 !important; margin-top: 6px !important; }
+/* summary box */
+.mfc > div:nth-child(2):not(:last-child) {
+  margin: 18px 26px 0 !important; padding: 12px 14px !important; border-radius: 12px !important;
+  background: var(--mf-mist) !important; border: 1px solid var(--mf-mist-line); font-size: 13px !important; color: #334155 !important; line-height: 1.5 !important;
+}
+/* actions: equal-width pair across the bottom */
+.mfc > div:last-child { padding: 22px 26px 24px !important; gap: 10px !important; }
+.mfc > div:last-child > button { flex: 1 1 0; height: 44px !important; border-radius: 11px !important; font-weight: 600 !important; justify-content: center; display: inline-flex !important; align-items: center; gap: 8px; }
+.mfc > div:last-child > button:not(:last-child) { border: 1px solid var(--mf-navy) !important; color: var(--mf-navy) !important; background: #fff !important; }
+.mfc > div:last-child > button:not(:last-child):hover { background: var(--mf-mist) !important; }
+@media (prefers-reduced-motion: reduce) { .mfc { animation: none; } }
+
+/* existing section headings with icons (Edit device) follow the same teal */
+.mf-sec2 { color: #0B7F7E !important; letter-spacing: .06em !important; }
+.mf-sec2 > span:first-child { background: #F0FDFA !important; }
+.mf-sec2 svg { stroke: #0B7F7E !important; }
+
+/* form titles + icon tile match the top bar */
+.mf > div:first-child > div > div:first-child, .mf > div:first-child h2, .mf > div:first-child h3 { color: #1A4470 !important; }
+.mf > div:first-child > span:first-child, .mf .mf-ic { background: linear-gradient(135deg,#123456 0%,#1A4470 55%,#265A8F 100%) !important; }
+
+/* primary actions (Create farm, Invite user, Launch, New template) match the sidebar */
+button.btn-brand, a.btn-brand { background: linear-gradient(180deg,#123456 0%,#1A4470 50%,#245485 100%) !important; color: #fff !important; }
+button.btn-brand:hover, a.btn-brand:hover { background: linear-gradient(180deg,#1A4470 0%,#245485 50%,#2E6299 100%) !important; }
+/* ready-to-submit form buttons use the same sidebar gradient (disabled grey is left alone) */
+.mf > div:last-child:nth-child(n+3) button:last-child[style*="background: rgb(10, 35, 66)"] { background: linear-gradient(180deg,#123456 0%,#1A4470 50%,#245485 100%) !important; }
+
+/* ===== Sectioned forms — same pattern as Create Device Alert ===== */
+.mf > div.fs-body { flex: 1 1 auto !important; min-height: 0 !important; overflow: auto !important; display: flex !important; flex-direction: column !important; gap: 10px !important; padding: 12px 16px !important; background: linear-gradient(180deg, #F5F8FC 0, #fff 90px) !important; }
+.fs { --c: #2F7A4F; --n: var(--c); --bd: #B9DCC6; --bg: #EEF6F1; flex-shrink: 0; background: #fff; border: 1px solid var(--bd); border-radius: 8px; }
+.fs[data-c="amber"]  { --c: #A85E12; --n: #E08A2B; --bd: #F5D6AE; --bg: #FFF6EA; }
+.fs[data-c="purple"] { --c: #6D4FC2; --bd: #D9CFF5; --bg: #F5F2FD; }
+.fs[data-c="teal"]   { --c: #1C8FA6; --bd: #B6E3EC; --bg: #EAF7FA; }
+.fs-h { display: flex; align-items: center; gap: 10px; padding: 6px 12px; min-height: 36px; box-sizing: border-box; background: var(--bg); border-bottom: 1px solid var(--bd); border-radius: 7px 7px 0 0; }
+.fs-n { width: 17px; height: 17px; border-radius: 50%; background: var(--n); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fs-i { width: 24px; height: 24px; border-radius: 6px; background: rgba(255,255,255,.7); border: 1px solid var(--bd); color: var(--c); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.fs-t { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.fs-x { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.fs-b { --fs-lw: 136px; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 20px; padding: 4px 12px; }
+.fs-b.two { --fs-lw: 108px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fs-desc { grid-column: 1 / -1; margin: 8px 0 2px; font-size: 12px; color: #64748B; }
+.fs-b > :not(label):not(.fs-row):not(.fs-desc) { grid-column: 1 / -1; margin: 8px 0; }
+/* rows: label on the left, control on the right */
+.fs-b > label, .fs-b > .fs-row { display: grid !important; grid-template-columns: var(--fs-lw) minmax(0, 1fr) !important; column-gap: 12px !important; row-gap: 0 !important; align-items: start !important; padding: 6px 0 !important; margin: 0 !important; border-bottom: 1px solid #EEF2F6; grid-column: auto !important; min-width: 0; }
+.fs-b > label > *, .fs-b > .fs-row > * { grid-column: 2; min-width: 0; }
+.fs-b > label > :nth-child(n+3), .fs-b > .fs-row > :nth-child(n+3) { margin-top: 5px; }
+.fs-b > label > :first-child, .fs-b > .fs-row > :first-child { grid-column: 1; grid-row: 1 / span 8; padding-top: 9px; font-size: 12.5px !important; font-weight: 600 !important; color: #1E293B !important; }
+.fs-b > .fs-row > div:first-child { display: flex !important; flex-direction: column !important; align-items: flex-start !important; justify-content: flex-start !important; gap: 2px !important; }
+.fs-b > .fs-row > div:first-child > span:not(:first-child) { font-size: 11px; font-weight: 400; color: #64748B; }
+.fs-b > .full, .fs-b > .c3 { grid-column: 1 / -1 !important; }
+.fs-b > :last-child, .fs-b.two > :nth-last-child(2):has(+ :last-child:not(.full)) { border-bottom: 0; }
+.fs-b input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .fs-b select { width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .fs-b.two { grid-template-columns: minmax(0, 1fr); }
+  .fs-b > label, .fs-b > .fs-row { grid-template-columns: minmax(0, 1fr) !important; }
+  .fs-b > label > *, .fs-b > .fs-row > *, .fs-b > label > :first-child, .fs-b > .fs-row > :first-child { grid-column: 1; grid-row: auto; padding-top: 0; }
+  .fs-h { flex-wrap: wrap; }
+}

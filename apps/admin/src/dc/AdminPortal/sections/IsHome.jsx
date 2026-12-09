@@ -95,8 +95,8 @@ export default function IsHome({ V }) {
                           <circle cx="15" cy="18" r="1" />
                         </svg>
                       </span>
-                      <button className="scpg" onClick={wd?.toggle} title={wd?.colTitle} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", color: "inherit", margin: "0", padding: "0", textAlign: "left", cursor: "pointer", width: "24px", height: "24px", borderRadius: "7px", color: "#94a3b8", display: "flex", alignItems: "center", justifyContent: "center", transform: `${A(wd?.rot)}`, transition: "transform .2s,background .12s,color .12s" }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="m6 9 6 6 6-6" /></svg></button>
-                      <button className="scph" onClick={wd?.remove} title="Remove widget" style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", color: "inherit", margin: "0", padding: "0", textAlign: "left", cursor: "pointer", width: "24px", height: "24px", borderRadius: "7px", color: "#94a3b8", display: "flex", alignItems: "center", justifyContent: "center", transition: "background .12s,color .12s" }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                      <button className="scpg" onClick={wd?.toggle} title={wd?.colTitle} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", color: "inherit", margin: "0", padding: "0", textAlign: "left", cursor: "pointer", width: "24px", height: "24px", borderRadius: "7px", color: "#64748B", display: "flex", alignItems: "center", justifyContent: "center", transform: `${A(wd?.rot)}`, transition: "transform .2s,background .12s,color .12s" }}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="m6 9 6 6 6-6" /></svg></button>
+                      <button className="scph" onClick={wd?.remove} title="Remove widget" style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", color: "inherit", margin: "0", padding: "0", textAlign: "left", cursor: "pointer", width: "24px", height: "24px", borderRadius: "7px", color: "#64748B", display: "flex", alignItems: "center", justifyContent: "center", transition: "background .12s,color .12s" }}><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
                     </span>
                   </div>
                   {wd?.open && <>
@@ -142,14 +142,14 @@ export default function IsHome({ V }) {
           </div>
         </div>
         {V.pickerOpen && <>
-          <div onClick={V.togglePicker} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.4)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", zIndex: "60" }}>
-            <div onClick={V.stop} style={{ background: "#fff", borderRadius: "20px", width: "100%", maxWidth: "520px", boxShadow: "0 30px 80px rgba(15,23,42,.3)", overflow: "hidden" }}>
+          <div className="mf-ov" onClick={V.togglePicker} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.4)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px", zIndex: "60" }}>
+            <div className="mf" role="dialog" aria-modal="true" onClick={V.stop} style={{ background: "#fff", borderRadius: "20px", width: "100%", maxWidth: "520px", boxShadow: "0 30px 80px rgba(15,23,42,.3)", overflow: "hidden" }}>
               <div style={{ padding: "22px 24px 8px", display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "12px" }}>
                 <div>
                   <div style={{ fontWeight: "600", fontSize: "18px", letterSpacing: "-.015em" }}>Widget library</div>
                   <div style={{ fontSize: "13px", color: "#475569", marginTop: "4px" }}>Choose what appears in your dock. Drag the handle on any widget to reorder.</div>
                 </div>
-                <button className="scpl" onClick={V.togglePicker} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", color: "inherit", margin: "0", padding: "0", textAlign: "left", cursor: "pointer", width: "32px", height: "32px", borderRadius: "8px", color: "#475569", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                <button aria-label="Add widget" className="scpl" onClick={V.togglePicker} style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", color: "inherit", margin: "0", padding: "0", textAlign: "left", cursor: "pointer", width: "32px", height: "32px", borderRadius: "8px", color: "#475569", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
               </div>
               <div style={{ padding: "14px 24px 24px", display: "flex", flexDirection: "column", gap: "8px" }}>
                 {L(V.catalogue).map((c, i5) => <React.Fragment key={i5}>
@@ -199,7 +199,7 @@ export default function IsHome({ V }) {
                 </div>
               </div>
               <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "26px", padding: "0 10px", borderRadius: "999px", background: "#fff7ed", border: "1px solid #fed7aa", color: "#ea580c", fontSize: "12px" }}>
+                <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "26px", padding: "0 10px", borderRadius: "999px", background: "#fff7ed", border: "1px solid #fed7aa", color: "#C2410C", fontSize: "12px" }}>
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}>
                     <circle cx="9" cy="8" r="3.5" />
                     <path d="M2.5 20a6.5 6.5 0 0 1 13 0" />
@@ -218,7 +218,7 @@ export default function IsHome({ V }) {
                   devices
                 </span>
               </div>
-              <button className="scpn" onClick={V.pop?.launch} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", cursor: "pointer", width: "100%", height: "34px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "12px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", transition: "background .15s" }}>
+              <button className="scpn btn-brand" onClick={V.pop?.launch} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", cursor: "pointer", width: "100%", height: "34px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "12px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", transition: "background .15s" }}>
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ flexShrink: "0", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}>
                   <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" />
                   <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" />

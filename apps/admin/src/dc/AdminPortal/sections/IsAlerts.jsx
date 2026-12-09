@@ -37,7 +37,7 @@ export default function IsAlerts({ V }) {
                 <span style={{ fontWeight: "600", fontSize: "15px", color: "#0F172A" }}>Alert policies</span>
                 <span style={{ fontSize: "12.5px", color: "#475569" }}>What each policy is watching for, and how often it has gone off</span>
               </div>
-              <select value={V.aa?.arType ?? ""} onChange={V.aa?.setArType} style={{ height: "32px", minWidth: "150px", border: "1px solid #CBD5E1", borderRadius: "8px", background: "#fff", font: "inherit", fontSize: "13px", color: "#0F172A", padding: "0 10px", outline: "0", cursor: "pointer" }}>
+              <select aria-label="Filter by alert type" value={V.aa?.arType ?? ""} onChange={V.aa?.setArType} style={{ height: "32px", minWidth: "150px", border: "1px solid #CBD5E1", borderRadius: "8px", background: "#fff", font: "inherit", fontSize: "13px", color: "#0F172A", padding: "0 10px", outline: "0", cursor: "pointer" }}>
                 {L(V.aa?.arTypes).map((o, i65) => <React.Fragment key={i65}>
                   <option value={o?.v ?? ""}>{S(o?.l)}</option>
                 </React.Fragment>)}
@@ -82,15 +82,15 @@ export default function IsAlerts({ V }) {
                   </div>
                 </div>
                 <button className="scp1c" onClick={r?.edit} title="Edit alert" style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", cursor: "pointer", width: "32px", height: "32px", borderRadius: "8px", color: "#475569", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17z" /></svg></button>
-                <button className="scp1d" onClick={r?.del} title="Delete alert" style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", cursor: "pointer", width: "32px", height: "32px", borderRadius: "8px", color: "#EF4444", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg></button>
+                <button className="scp1d" onClick={r?.del} title="Delete alert" style={{ appearance: "none", border: "0", background: "transparent", font: "inherit", margin: "0", cursor: "pointer", width: "32px", height: "32px", borderRadius: "8px", color: "#DC2626", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" /></svg></button>
               </div>
             </React.Fragment>)}
           </div>
         </div>
       </>}
       {V.aa?.delAsk?.show && <>
-        <div onClick={V.aa?.delAsk?.cancel} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.45)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: "60", overflow: "hidden" }}>
-          <div onClick={V.aa?.delAsk?.stop} style={{ background: "#fff", borderRadius: "16px", boxShadow: "0 24px 64px rgba(15,23,42,.24)", width: "100%", maxWidth: "440px", maxHeight: "calc(100vh - 32px)", overflowY: "auto" }}>
+        <div className="mf-ov" onClick={V.aa?.delAsk?.cancel} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.45)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: "60", overflow: "hidden" }}>
+          <div className="mfc" role="dialog" aria-modal="true" onClick={V.aa?.delAsk?.stop} style={{ background: "#fff", borderRadius: "16px", boxShadow: "0 24px 64px rgba(15,23,42,.24)", width: "100%", maxWidth: "440px", maxHeight: "calc(100vh - 32px)", overflowY: "auto" }}>
             <div style={{ padding: "22px 24px 6px", display: "flex", gap: "14px", alignItems: "flex-start" }}>
               <span style={{ width: "40px", height: "40px", borderRadius: "11px", background: "#FEF2F2", color: "#DC2626", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg>
@@ -126,7 +126,7 @@ export default function IsAlerts({ V }) {
               <input value={V.aa?.q ?? ""} onChange={V.aa?.setQ} placeholder="Search alerts…" style={{ border: "0", outline: "0", flex: "1", minWidth: "0", font: "inherit", fontSize: "13px", background: "transparent" }} />
             </div>
             {L(V.aa?.filters).map((f, i72) => <React.Fragment key={i72}>
-              <select value={f?.value ?? ""} onChange={f?.set} style={{ height: "36px", border: "1px solid #E2E8F0", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "13px", color: "#334155", background: "#fff", cursor: "pointer", outline: "0", width: "100%", minWidth: "0", textOverflow: "ellipsis" }}>
+              <select aria-label={f?.label || "Filter"} value={f?.value ?? ""} onChange={f?.set} style={{ height: "36px", border: "1px solid #E2E8F0", borderRadius: "8px", padding: "0 10px", font: "inherit", fontSize: "13px", color: "#334155", background: "#fff", cursor: "pointer", outline: "0", width: "100%", minWidth: "0", textOverflow: "ellipsis" }}>
                 {L(f?.opts).map((o, i73) => <React.Fragment key={i73}>
                   <option value={o?.v ?? ""}>{S(o?.l)}</option>
                 </React.Fragment>)}

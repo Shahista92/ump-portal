@@ -194,7 +194,7 @@ export default function View({ V }) {
             </div>
           </header>
           <main data-r="main" className="ns" style={{ flex: "1", overflowY: "auto", display: "flex", flexDirection: "column" }}>
-            <div data-r="pad" style={{ flex: "1 0 auto", padding: "10px 14px 16px", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <div data-r="pad" className={V.isHome ? "pad-home" : undefined} style={{ flex: "1 0 auto", padding: "10px 14px 16px", display: "flex", flexDirection: "column", gap: "12px" }}>
               {V.isHome && <IsHome V={V} />}
               {V.notHome && <NotHome V={V} />}
             </div>

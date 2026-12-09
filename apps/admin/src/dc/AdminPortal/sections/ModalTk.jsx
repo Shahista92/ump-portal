@@ -5,8 +5,8 @@ import { S, L, A, C } from '../../runtime.js';
 export default function ModalTk({ V }) {
   return (
     <>
-    <div onClick={V.closeModal} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.45)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: "58", overflow: "hidden" }}>
-      <div onClick={V.stop} style={{ background: "#fff", borderRadius: "16px", width: "100%", maxWidth: "1120px", boxShadow: "0 24px 64px rgba(15,23,42,.28)", display: "flex", flexDirection: "column", maxHeight: "calc(100vh - 32px)", overflowY: "auto" }}>
+    <div className="mf-ov" onClick={V.closeModal} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.45)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: "58", overflow: "hidden" }}>
+      <div className="mf" role="dialog" aria-modal="true" onClick={V.stop} style={{ background: "#fff", borderRadius: "16px", width: "100%", maxWidth: "1120px", boxShadow: "0 24px 64px rgba(15,23,42,.28)", display: "flex", flexDirection: "column", maxHeight: "calc(100vh - 32px)", overflowY: "auto" }}>
         <div style={{ padding: "18px 22px", borderBottom: "1px solid #EEF2F6", display: "flex", gap: "14px", alignItems: "flex-start" }}>
           <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div style={{ fontWeight: "700", fontSize: "19px", letterSpacing: "-.015em", lineHeight: "1.3", color: "#0F172A" }}>{S(V.tk?.subject)}</div>
@@ -136,7 +136,7 @@ export default function ModalTk({ V }) {
                 <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: ".06em", color: "#475569" }}>STATUS</span>
                 <span style={{ position: "relative", display: "flex", alignItems: "center" }}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" style={{ position: "absolute", left: "12px", pointerEvents: "none", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2" /></svg>
-                  <select className="scpy" value={V.tk?.status ?? ""} onChange={V.tk?.setStatus} style={{ width: "100%", height: "40px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", font: "inherit", fontSize: "14px", background: "#fff", color: "#0f172a", cursor: "pointer", appearance: "none", WebkitAppearance: "none", boxSizing: "border-box", padding: "0 34px 0 36px" }}>
+                  <select aria-label="Ticket status" className="scpy" value={V.tk?.status ?? ""} onChange={V.tk?.setStatus} style={{ width: "100%", height: "40px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", font: "inherit", fontSize: "14px", background: "#fff", color: "#0f172a", cursor: "pointer", appearance: "none", WebkitAppearance: "none", boxSizing: "border-box", padding: "0 34px 0 36px" }}>
                     <option value="Open">Open</option>
                     <option value="In progress">In progress</option>
                     <option value="Waiting">Waiting</option>
@@ -150,7 +150,7 @@ export default function ModalTk({ V }) {
                 <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: ".06em", color: "#475569" }}>ASSIGN TO</span>
                 <span style={{ position: "relative", display: "flex", alignItems: "center" }}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" style={{ position: "absolute", left: "12px", pointerEvents: "none", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" /></svg>
-                  <select className="scpy" value={V.tk?.assignee ?? ""} onChange={V.tk?.setAssignee} style={{ width: "100%", height: "40px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", font: "inherit", fontSize: "14px", background: "#fff", color: "#0f172a", cursor: "pointer", appearance: "none", WebkitAppearance: "none", boxSizing: "border-box", padding: "0 34px 0 36px" }}>
+                  <select aria-label="Assignee" className="scpy" value={V.tk?.assignee ?? ""} onChange={V.tk?.setAssignee} style={{ width: "100%", height: "40px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", font: "inherit", fontSize: "14px", background: "#fff", color: "#0f172a", cursor: "pointer", appearance: "none", WebkitAppearance: "none", boxSizing: "border-box", padding: "0 34px 0 36px" }}>
                     {L(V.tk?.assignees).map((a, i98) => <React.Fragment key={i98}>
                       <option value={a ?? ""}>{S(a)}</option>
                     </React.Fragment>)}
@@ -162,7 +162,7 @@ export default function ModalTk({ V }) {
                 <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: ".06em", color: "#475569" }}>TOPIC</span>
                 <span style={{ position: "relative", display: "flex", alignItems: "center" }}>
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#64748B" style={{ position: "absolute", left: "12px", pointerEvents: "none", strokeWidth: "1.9", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01" /></svg>
-                  <select className="scpy" value={V.tk?.topic ?? ""} onChange={V.tk?.setTopic} style={{ width: "100%", height: "40px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", font: "inherit", fontSize: "14px", background: "#fff", color: "#0f172a", cursor: "pointer", appearance: "none", WebkitAppearance: "none", boxSizing: "border-box", padding: "0 34px 0 36px" }}>
+                  <select aria-label="Topic" className="scpy" value={V.tk?.topic ?? ""} onChange={V.tk?.setTopic} style={{ width: "100%", height: "40px", border: "1px solid #E2E8F0", borderRadius: "8px", outline: "0", font: "inherit", fontSize: "14px", background: "#fff", color: "#0f172a", cursor: "pointer", appearance: "none", WebkitAppearance: "none", boxSizing: "border-box", padding: "0 34px 0 36px" }}>
                     {L(V.tk?.topics).map((o, i99) => <React.Fragment key={i99}>
                       <option value={o ?? ""}>{S(o)}</option>
                     </React.Fragment>)}

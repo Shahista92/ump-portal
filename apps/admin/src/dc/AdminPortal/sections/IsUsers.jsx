@@ -40,7 +40,7 @@ export default function IsUsers({ V }) {
                 Role guide
               </button>
               {V.guideOpen && <>
-                <div style={{ position: "absolute", right: "0", top: "46px", zIndex: "45", width: "min(600px,calc(100vw - 360px))", background: "#fff", border: "1px solid #E2E8F0", borderRadius: "12px", boxShadow: "0 18px 44px rgba(15,23,42,.16)", padding: "14px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "10px" }}>
+                <div style={{ position: "absolute", right: "0", top: "46px", zIndex: "45", width: "min(600px,calc(100vw - 360px))", background: "#fff", border: "1px solid #E2E8F0", borderRadius: "12px", boxShadow: "0 18px 44px rgba(15,23,42,.16)", padding: "14px", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))", gap: "10px" }}>
                   {L(V.roleGuide).map((r, i14) => <React.Fragment key={i14}>
                     <div style={{ border: "1px solid #E2E8F0", borderRadius: "12px", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "6px" }}>
                       <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: "600" }}>
@@ -53,7 +53,7 @@ export default function IsUsers({ V }) {
                 </div>
               </>}
             </div>
-            <button className="scpn" onClick={V.openInvite} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", cursor: "pointer", height: "36px", padding: "0 16px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "14px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "7px", whiteSpace: "nowrap", boxShadow: "0 1px 2px rgba(15,23,42,.2)", transition: "background .15s" }}>
+            <button className="scpn btn-brand" onClick={V.openInvite} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", cursor: "pointer", height: "36px", padding: "0 16px", borderRadius: "8px", background: "#0A2342", color: "#fff", fontSize: "14px", fontWeight: "600", display: "inline-flex", alignItems: "center", gap: "7px", whiteSpace: "nowrap", boxShadow: "0 1px 2px rgba(15,23,42,.2)", transition: "background .15s" }}>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6" /></svg>
               Invite user
             </button>
@@ -82,7 +82,7 @@ export default function IsUsers({ V }) {
             <div style={{ flex: "1", minHeight: "0", overflowY: "auto" }}>
               {L(V.um?.list).map((r, i16) => <React.Fragment key={i16}>
                 <button className="scp11" onClick={r?.go} style={{ appearance: "none", border: "0", borderBottom: "1px solid #F1F5F9", font: "inherit", margin: "0", cursor: "pointer", width: "100%", display: "flex", alignItems: "center", gap: "12px", padding: "9px 14px", background: `${A(r?.bg)}`, textAlign: "left", color: "#0F172A" }}>
-                  <span style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#0A2342", color: "#fff", fontSize: "11.5px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", background: `${A(r?.abg)}` }}>{S(r?.ini)}</span>
+                  {r?.photo ? <img src={r.photo} alt="" style={{ width: "32px", height: "32px", borderRadius: "50%", objectFit: "cover", flexShrink: "0" }} /> : <span aria-hidden="true" style={{ width: "32px", height: "32px", borderRadius: "50%", background: "#F1F5F9", border: "1px solid #E2E8F0", color: "#94A3B8", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0z" /></svg></span>}
                   <span style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "1px" }}>
                     <span style={{ fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{S(r?.name)}</span>
                     <span style={{ fontSize: "11.5px", color: "#475569", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{S(r?.sub)}</span>
@@ -98,18 +98,18 @@ export default function IsUsers({ V }) {
           </div>
           <div style={{ position: "relative", background: "#fff", border: "1px solid #E2E8F0", borderRadius: "14px", boxShadow: "0 1px 2px rgba(15,23,42,.04)", display: "flex", flexDirection: "column", minHeight: "0", overflow: "hidden" }}>
             {V.um?.noSel && <>
-              <div style={{ position: "absolute", inset: "0", zIndex: "3", background: "#fff", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "10px", color: "#475569", fontSize: "13px" }}>
-                <span style={{ width: "44px", height: "44px", borderRadius: "12px", background: "#F1F5F9", display: "flex", alignItems: "center", justifyContent: "center", color: "#94A3B8" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M17 11a3 3 0 1 0 0-6M21.5 20a5.5 5.5 0 0 0-4-5.3" /></svg></span>
+              <div style={{ position: "absolute", inset: "0", zIndex: "30", background: "#fff", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "10px", color: "#475569", fontSize: "13px" }}>
+                <span style={{ width: "44px", height: "44px", borderRadius: "12px", background: "#F1F5F9", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748B" }}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M17 11a3 3 0 1 0 0-6M21.5 20a5.5 5.5 0 0 0-4-5.3" /></svg></span>
                 {S(V.um?.selTxt)}
               </div>
             </>}
             <div style={{ padding: "16px 20px", borderBottom: "1px solid #EEF2F6", display: "flex", alignItems: "center", gap: "14px" }}>
-              <span style={{ width: "48px", height: "48px", borderRadius: "50%", background: `${A(V.um?.d?.abg)}`, color: "#fff", fontSize: "16px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>{S(V.um?.d?.ini)}</span>
+              {V.um?.d?.photo ? <img src={V.um?.d.photo} alt="" style={{ width: "48px", height: "48px", borderRadius: "50%", objectFit: "cover", flexShrink: "0" }} /> : <span aria-hidden="true" style={{ width: "48px", height: "48px", borderRadius: "50%", background: "#F1F5F9", border: "1px solid #E2E8F0", color: "#94A3B8", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM3.5 21a8.5 8.5 0 0 1 17 0z" /></svg></span>}
               <div style={{ flex: "1", minWidth: "0" }}>
                 <div style={{ fontSize: "17px", fontWeight: "700", color: "#0F172A", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{S(V.um?.d?.name)}</div>
                 <div style={{ fontSize: "13px", color: "#475569", marginTop: "2px" }}>{S(V.um?.d?.sub)}</div>
               </div>
-              <span style={{ height: "26px", padding: "0 12px", borderRadius: "999px", background: "#E8F1FD", color: "#0B7F7E", fontSize: "12.5px", fontWeight: "700", display: "inline-flex", alignItems: "center", whiteSpace: "nowrap" }}>{S(V.um?.d?.pill)}</span>
+              <span style={{ height: "26px", padding: "0 12px", borderRadius: "999px", background: "#F0FDFA", color: "#0F766E", fontSize: "12.5px", fontWeight: "700", display: "inline-flex", alignItems: "center", whiteSpace: "nowrap" }}>{S(V.um?.d?.pill)}</span>
             </div>
             <div style={{ flex: "1", minHeight: "0", overflowY: "auto", padding: "16px 20px", display: "flex", flexDirection: "column", gap: "12px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 14px", borderRadius: "10px", background: "#F1F6FD", border: "1px solid #DCE7F7", fontSize: "13px", color: "#1E293B" }}>
@@ -133,7 +133,7 @@ export default function IsUsers({ V }) {
                     </>}
                   </div>
                   <span style={{ position: "relative", display: "flex", alignItems: "center" }}>
-                    <select className="scp12" value={m?.role ?? ""} onChange={m?.setRole} style={{ height: "38px", width: "134px", border: "1px solid #CBD5E1", borderRadius: "8px", background: "#fff", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#0F172A", padding: "0 30px 0 12px", outline: "0", cursor: "pointer", appearance: "none", WebkitAppearance: "none" }}>
+                    <select aria-label="Role on this farm" className="scp12" value={m?.role ?? ""} onChange={m?.setRole} style={{ height: "38px", width: "134px", border: "1px solid #CBD5E1", borderRadius: "8px", background: "#fff", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#0F172A", padding: "0 30px 0 12px", outline: "0", cursor: "pointer", appearance: "none", WebkitAppearance: "none" }}>
                       {L(V.um?.roles).map((o, i18) => <React.Fragment key={i18}>
                         <option value={o ?? ""}>{S(o)}</option>
                       </React.Fragment>)}
@@ -171,7 +171,7 @@ export default function IsUsers({ V }) {
                   <label style={{ flex: "0 0 150px", display: "flex", flexDirection: "column", gap: "5px", fontSize: "12px", fontWeight: "600", color: "#334155" }}>
                     Role
                     <span style={{ position: "relative", display: "flex", alignItems: "center" }}>
-                      <select className="scp12" value={V.um?.addRole ?? ""} onChange={V.um?.setAddRole} style={{ height: "42px", width: "100%", border: "1px solid #CBD5E1", borderRadius: "10px", background: "#fff", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#0F172A", padding: "0 30px 0 12px", outline: "0", cursor: "pointer", appearance: "none", WebkitAppearance: "none" }}>
+                      <select aria-label="Role for the new farm" className="scp12" value={V.um?.addRole ?? ""} onChange={V.um?.setAddRole} style={{ height: "42px", width: "100%", border: "1px solid #CBD5E1", borderRadius: "10px", background: "#fff", font: "inherit", fontSize: "14px", fontWeight: "600", color: "#0F172A", padding: "0 30px 0 12px", outline: "0", cursor: "pointer", appearance: "none", WebkitAppearance: "none" }}>
                         {L(V.um?.roles).map((o, iro) => <React.Fragment key={iro}>
                           <option value={o ?? ""}>{S(o)}</option>
                         </React.Fragment>)}
@@ -211,8 +211,8 @@ export default function IsUsers({ V }) {
         </div>
       </>}
       {V.um?.inv?.show && <>
-        <div onClick={V.um?.inv?.cancel} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.45)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: "60", overflow: "hidden" }}>
-          <div onClick={e => e.stopPropagation()} style={{ background: "#fff", borderRadius: "16px", boxShadow: "0 24px 64px rgba(15,23,42,.24)", width: "100%", maxWidth: "440px", maxHeight: "calc(100vh - 32px)", overflowY: "auto" }}>
+        <div className="mf-ov" onClick={V.um?.inv?.cancel} style={{ position: "fixed", inset: "0", background: "rgba(15,23,42,.45)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: "16px", zIndex: "60", overflow: "hidden" }}>
+          <div className="mfc" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()} style={{ background: "#fff", borderRadius: "16px", boxShadow: "0 24px 64px rgba(15,23,42,.24)", width: "100%", maxWidth: "440px", maxHeight: "calc(100vh - 32px)", overflowY: "auto" }}>
             {!V.um?.inv?.done && <>
               <div style={{ padding: "22px 24px 6px", display: "flex", gap: "14px", alignItems: "flex-start" }}>
                 <span style={{ width: "40px", height: "40px", borderRadius: "11px", background: "#F0FDFA", color: "#0B7F7E", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0" }}>
@@ -245,7 +245,7 @@ export default function IsUsers({ V }) {
             </>}
             {V.um?.inv?.done && <>
               <div style={{ padding: "30px 28px 8px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", gap: "12px" }}>
-                <span style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#ECFDF5", color: "#16A34A", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <span style={{ width: "56px", height: "56px", borderRadius: "50%", background: "#ECFDF5", color: "#15803D", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "2.4", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
                 </span>
                 <div style={{ fontWeight: "700", fontSize: "18px", color: "#0F172A" }}>Invite sent</div>
@@ -326,11 +326,11 @@ export default function IsUsers({ V }) {
                     {L(V.scopeChips).map((ch, i23) => <React.Fragment key={i23}>
                       <span style={{ display: "flex", alignItems: "center", gap: "5px", fontSize: "12px", fontWeight: "500", padding: "3px 6px 3px 10px", borderRadius: "999px", background: "#eef2f7", color: "#1e293b" }}>
                         {S(ch?.label)}
-                        <button onClick={ch?.remove} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", padding: "0", cursor: "pointer", width: "15px", height: "15px", borderRadius: "50%", background: "#64748b", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "3.5", strokeLinecap: "round" }}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+                        <button aria-label="Remove" onClick={ch?.remove} style={{ appearance: "none", border: "0", font: "inherit", margin: "0", padding: "0", cursor: "pointer", width: "15px", height: "15px", borderRadius: "50%", background: "#64748b", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" style={{ strokeWidth: "3.5", strokeLinecap: "round" }}><path d="M6 6l12 12M18 6 6 18" /></svg></button>
                       </span>
                     </React.Fragment>)}
                     {V.scopeEmpty && <>
-                      <span style={{ fontSize: "13px", color: "#94a3b8", paddingLeft: "4px" }}>Select scopes</span>
+                      <span style={{ fontSize: "13px", color: "#64748B", paddingLeft: "4px" }}>Select scopes</span>
                     </>}
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" style={{ position: "absolute", right: "12px", top: "13px", strokeWidth: "2.2", strokeLinecap: "round", strokeLinejoin: "round" }}><path d="m6 9 6 6 6-6" /></svg>
                   </div>
@@ -361,7 +361,7 @@ export default function IsUsers({ V }) {
                 <div style={{ border: "1px solid #E2E8F0", borderRadius: "10px", overflow: "auto" }}>
                   <div style={{ display: "grid", gridTemplateColumns: "minmax(220px,2.2fr) repeat(4,minmax(64px,1fr))", minWidth: "520px", padding: "10px 16px", background: "#f8fafc", borderBottom: "1px solid #EEF2F6", alignItems: "center", fontSize: "12px", fontWeight: "500", color: "#475569" }}>
                     <span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-                      <button onClick={V.allCb?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(V.allCb?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(V.allCb?.bd)}`, background: `${A(V.allCb?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
+                      <button aria-label="Select all permissions" role="checkbox" aria-checked={V.allCb?.aria} onClick={V.allCb?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(V.allCb?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(V.allCb?.bd)}`, background: `${A(V.allCb?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" style={{ strokeWidth: "3.2", strokeLinecap: "round", strokeLinejoin: "round" }}>
                           <path d="M5 12.5l4.5 4.5L19 7.5" style={{ opacity: `${A(V.allCb?.chk)}` }} />
                           <path d="M6.5 12h11" style={{ opacity: `${A(V.allCb?.dash)}` }} />
@@ -372,7 +372,7 @@ export default function IsUsers({ V }) {
                     {L(V.colHeads).map((c, i25) => <React.Fragment key={i25}>
                       <span style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
                         {S(c?.label)}
-                        <button onClick={c?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(c?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(c?.bd)}`, background: `${A(c?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
+                        <button aria-label={S(c?.lbl || ("All " + (c?.label || "") + " permissions"))} role="checkbox" aria-checked={c?.aria} onClick={c?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(c?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(c?.bd)}`, background: `${A(c?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" style={{ strokeWidth: "3.2", strokeLinecap: "round", strokeLinejoin: "round" }}>
                             <path d="M5 12.5l4.5 4.5L19 7.5" style={{ opacity: `${A(c?.chk)}` }} />
                             <path d="M6.5 12h11" style={{ opacity: `${A(c?.dash)}` }} />
@@ -384,7 +384,7 @@ export default function IsUsers({ V }) {
                   {L(V.matrixRows).map((row, i26) => <React.Fragment key={i26}>
                     <div className="scp14" style={{ display: "grid", gridTemplateColumns: "minmax(220px,2.2fr) repeat(4,minmax(64px,1fr))", minWidth: "520px", padding: "11px 16px", borderBottom: "1px solid #f1f5f9", alignItems: "center" }}>
                       <span style={{ display: "flex", gap: "12px", alignItems: "center" }}>
-                        <button onClick={row?.cb?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(row?.cb?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(row?.cb?.bd)}`, background: `${A(row?.cb?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
+                        <button aria-label={"All permissions for " + S(row?.module)} role="checkbox" aria-checked={row?.cb?.aria} onClick={row?.cb?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(row?.cb?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(row?.cb?.bd)}`, background: `${A(row?.cb?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" style={{ strokeWidth: "3.2", strokeLinecap: "round", strokeLinejoin: "round" }}>
                             <path d="M5 12.5l4.5 4.5L19 7.5" style={{ opacity: `${A(row?.cb?.chk)}` }} />
                             <path d="M6.5 12h11" style={{ opacity: `${A(row?.cb?.dash)}` }} />
@@ -397,7 +397,7 @@ export default function IsUsers({ V }) {
                       </span>
                       {L(row?.cells).map((c, i27) => <React.Fragment key={i27}>
                         <span style={{ display: "flex", justifyContent: "center" }}>
-                          <button onClick={c?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(c?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(c?.bd)}`, background: `${A(c?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
+                          <button aria-label={S(c?.lbl || ("All " + (c?.label || "") + " permissions"))} role="checkbox" aria-checked={c?.aria} onClick={c?.toggle} style={{ appearance: "none", font: "inherit", margin: "0", padding: "0", cursor: `${A(c?.cur)}`, width: "18px", height: "18px", borderRadius: "5px", border: `1.5px solid ${A(c?.bd)}`, background: `${A(c?.bg)}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: "0", transition: "background .12s,border-color .12s" }}>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" style={{ strokeWidth: "3.2", strokeLinecap: "round", strokeLinejoin: "round" }}>
                               <path d="M5 12.5l4.5 4.5L19 7.5" style={{ opacity: `${A(c?.chk)}` }} />
                               <path d="M6.5 12h11" style={{ opacity: `${A(c?.dash)}` }} />

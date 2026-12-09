@@ -40,3 +40,15 @@ body { margin:0; background:#F1F4F2; font-family:Inter, system-ui, sans-serif; }
 
 @keyframes wxLivePulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
 [contenteditable][data-placeholder]:empty:before{content:attr(data-placeholder);color:#94a3b8}
+
+/* Home: page fits the screen so only the widget column scrolls; the map stays fixed (desktop/tablet) */
+@media (min-width: 900px) and (min-height: 560px) {
+  .pad-home { flex: 1 1 0 !important; min-height: 0 !important; }
+}
+
+/* Home widget column: slim scrollbar on hover so it's clear the widgets scroll */
+.pad-home > div > .ns { scrollbar-width: thin; scrollbar-color: transparent transparent; padding-right: 4px; transition: scrollbar-color .2s; }
+.pad-home > div > .ns:hover { scrollbar-color: rgba(4, 60, 44, .35) transparent; }
+.pad-home > div > .ns::-webkit-scrollbar { display: block; width: 6px; }
+.pad-home > div > .ns::-webkit-scrollbar-thumb { background: transparent; border-radius: 6px; }
+.pad-home > div > .ns:hover::-webkit-scrollbar-thumb { background: rgba(4, 60, 44, .35); }

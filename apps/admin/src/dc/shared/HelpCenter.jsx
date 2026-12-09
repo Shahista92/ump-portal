@@ -19,8 +19,10 @@ const portal = node => (typeof document !== 'undefined' ? createPortal(node, doc
 
 export default class HelpCenter extends React.Component {
   state = { menu: false, view: null, sec: 0, gq: '', fq: '', fo: 0, hov: false, mh: -1 };
-  componentDidMount() { document.addEventListener('keydown', this.onKey); }
-  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); }
+  componentDidMount() { document.addEventListener('keydown', this.onKey); window.addEventListener('ump-help', this.onOpen); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onKey); window.removeEventListener('ump-help', this.onOpen); }
+  // Footer "Help" (and anything else) can open a view: window.dispatchEvent(new CustomEvent('ump-help', { detail: 'faqs' }))
+  onOpen = e => this.open(e.detail === 'guide' ? 'guide' : 'faqs');
   onKey = e => {
     if (e.key === 'Escape' && (this.state.view || this.state.menu)) { this.setState({ view: null, menu: false }); return; }
     if (e.key === '?' && !typing(e) && !this.state.view) { e.preventDefault(); this.open('guide'); }
@@ -160,10 +162,10 @@ export default class HelpCenter extends React.Component {
     const ink = p.ink || '#0A2342', accent = p.accent || '#0B7F7E', tint = p.tint || '#E6F4F3';
     const lit = s.hov || s.menu || !!s.view;
     return <div style={{ position: 'relative', display: 'flex' }}>
-      <button type="button" onClick={() => this.setState(x => ({ menu: !x.menu }))} title="Help guide & FAQs" aria-label="Help guide and FAQs" onMouseEnter={() => this.setState({ hov: true })} onMouseLeave={() => this.setState({ hov: false })}
+      {!p.hideButton && <button type="button" onClick={() => this.setState(x => ({ menu: !x.menu }))} title="Help guide & FAQs" aria-label="Help guide and FAQs" onMouseEnter={() => this.setState({ hov: true })} onMouseLeave={() => this.setState({ hov: false })}
         style={{ ...btnReset, display: 'flex', width: '34px', height: '34px', alignItems: 'center', justifyContent: 'center', borderRadius: '8px', color: lit ? '#fff' : (p.color || '#cbd5e1'), background: lit ? 'rgba(255,255,255,.1)' : 'transparent', transition: 'background .15s,color .15s' }}>
         <Svg s={20} w={1.6} d={P.q}><circle cx="12" cy="12" r="9" /></Svg>
-      </button>
+      </button>}
       {s.menu && this.renderMenu(accent)}
       {s.view === 'guide' && portal(this.renderGuide(c, ink, accent, tint))}
       {s.view === 'faqs' && portal(this.renderFaqs(c, ink, accent, tint))}
